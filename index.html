@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080a12">
+<title>Creative Code Reels — Experiments in Motion</title>
+<meta name="description" content="A collection of interactive creative-coding experiments, particles, generative art and WebGL scenes.">
+<style>
+:root{--bg:#080a12;--panel:#101522;--line:rgba(255,255,255,.1);--muted:#929bb0;--text:#f4f6fb;--blue:#7aa2ff;--cyan:#7ce8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,rgba(61,99,190,.19),transparent 35%),radial-gradient(ellipse at 10% 45%,rgba(46,110,145,.1),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:-.04em}.mark{width:34px;height:34px;border:1px solid rgba(124,232,255,.55);border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-size:18px;box-shadow:0 0 24px #50bde51c}
+.navright{display:flex;gap:22px;color:var(--muted);font-size:13px}.navright a:hover{color:white}
+.hero{padding:105px 0 76px;position:relative}.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";height:1px;width:28px;background:var(--cyan)}
+h1{font-size:clamp(48px,8vw,92px);line-height:.98;letter-spacing:-.075em;max-width:850px;margin:25px 0 22px;font-weight:760}h1 span{background:linear-gradient(100deg,#fff 10%,#9ebaff 55%,#7ce8ff);color:transparent;background-clip:text}
+.lead{color:var(--muted);font-size:17px;line-height:1.8;max-width:580px}.hero-bottom{display:flex;align-items:center;gap:18px;margin-top:32px;flex-wrap:wrap}.button{padding:13px 18px;border-radius:9px;background:#dce8ff;color:#08101f;font-weight:700;font-size:13px;display:inline-flex;gap:10px;align-items:center;transition:.2s}.button:hover{transform:translateY(-2px);box-shadow:0 10px 35px #7aa2ff30}.ghost{font-size:13px;color:#b4bfd4}
+.orbit{position:absolute;right:5%;top:110px;width:280px;height:280px;border:1px solid #8ebaff22;border-radius:50%;pointer-events:none}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #8ebaff22;border-radius:50%;inset:28px}.orbit:after{inset:65px;border-color:#7ce8ff30}.orb-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);top:34px;left:48px;box-shadow:0 0 22px var(--cyan)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:18px 0 24px;gap:20px}.section-head h2{font-size:25px;letter-spacing:-.05em;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding-bottom:90px}.card{position:relative;overflow:hidden;min-height:260px;padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#141b2b,#0d111c 72%);display:flex;flex-direction:column;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#91baff70;background:linear-gradient(145deg,#19243a,#0d111c 72%)}.visual{height:104px;border-radius:10px;margin-bottom:19px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#3d6bbd66,transparent 48%),linear-gradient(135deg,#101c32,#11111e)}
+.visual:before{content:"";position:absolute;inset:15px 30%;border:1px solid #9cc6ff80;border-radius:50%;transform:rotate(-25deg) scaleX(1.7);box-shadow:0 0 30px #5b9dff2a}.visual:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#a8f2ff;left:50%;top:50%;box-shadow:0 0 20px #7ce8ff}
+.v2{background:radial-gradient(circle at 50% 50%,#c2a4ff55,transparent 42%),#171322}.v2:before{transform:rotate(45deg) scaleX(1.4);border-color:#d8baff}.v3{background:radial-gradient(circle at 50% 80%,#ff8eb755,transparent 42%),#1b121e}.v3:before{border-radius:55% 45% 60% 40%;transform:rotate(30deg) scale(.8);border-color:#ffc2db}.v4{background:radial-gradient(circle at 50% 50%,#72e4ff55,transparent 45%),#101c24}.v4:before{transform:rotate(70deg) scaleX(1.8);border-color:#7ce8ff}.v5{background:radial-gradient(circle at 50% 50%,#ff6c8e55,transparent 42%),#1b101a}.v5:before{border-radius:50% 50% 10% 10%;transform:rotate(45deg) scale(.75);border-color:#ff9ab1}.v6{background:radial-gradient(circle at 50% 50%,#b9d8ff55,transparent 45%),#111827}.v6:before{transform:rotate(-60deg) scaleX(1.6);border-color:#b9d8ff}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--cyan)}.card h3{font-size:18px;letter-spacing:-.035em;margin:7px 0}.card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 22px}.open{margin-top:auto;font-size:12px;color:#dce8ff;font-weight:650;display:flex;justify-content:space-between}.open span{color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.orbit{opacity:.35;right:-80px;top:120px;width:210px;height:210px}.hero{padding:80px 0 58px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}nav{height:64px}.navright{gap:13px;font-size:11px}.hero{padding:65px 0 50px}h1{font-size:54px}.lead{font-size:15px}.orbit{right:-125px;top:115px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:235px}.visual{height:92px}.section-head{align-items:start;flex-direction:column}.section-head p{line-height:1.6}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#"><span class="mark">✳</span><span>CREATIVE / CODE</span></a><div class="navright"><a href="#experiments">Experiments</a><a href="https://github.com/fahadsami69/creative-code-reels" target="_blank" rel="noreferrer">Source ↗</a></div></nav>
+<header class="hero"><div class="orbit"><i class="orb-dot"></i></div><div class="eyebrow">A collection of digital experiments</div><h1>Ideas made<br><span>visible in motion.</span></h1><p class="lead">A playground of particles, generative forms and interactive worlds. Small experiments where code becomes something you can feel.</p><div class="hero-bottom"><a class="button" href="#experiments">Explore experiments <span>↘</span></a><span class="ghost">9 projects · Creative coding · WebGL</span></div></header>
+<section id="experiments"><div class="section-head"><h2>Selected experiments</h2><p>Choose a scene to open its experience.</p></div>
+<div class="grid">
+<a class="card" href="love-letter-portrait/"><div class="visual"></div><div class="tag">Canvas · Interactive portrait</div><h3>Love Letter Portrait</h3><p>A photograph rebuilt from words in multiple languages, revealing colour as you move.</p><div class="open">Open experiment <span>↗</span></div></a>
+<a class="card" href="i-miss-you-universe/"><div class="visual v2"></div><div class="tag">Three.js · Particle universe</div><h3>I Miss You Universe</h3><p>A tiny universe of words, particles and orbital motion gathered around a glowing centre.</p><div class="open">Open experiment <span>↗</span></div></a>
+<a class="card" href="love-words-flower/"><div class="visual v3"></div><div class="tag">React Three Fiber · GLSL</div><h3>Love Words Flower</h3><p>A blooming rose formed from thousands of multilingual sentences and custom shaders.</p><div class="open">Open experiment <span>↗</span></div></a>
+<a class="card" href="krishna-beats/"><div class="visual v4"></div><div class="tag">Audio · Generative visuals</div><h3>Krishna Beats</h3><p>A beat-synced visual reel built from layered effects, transitions and particles.</p><div class="open">Open project <span>↗</span></div></a>
+<a class="card" href="love-heart-td/"><div class="visual v5"></div><div class="tag">Three.js · GLSL particles</div><h3>Love Heart</h3><p>A large particle field transforms into a glowing, wireframe-inspired heart.</p><div class="open">Open experiment <span>↗</span></div></a>
+<a class="card" href="particle-rose-bouquet/rose-bouquet-standalone.html"><div class="visual v3"></div><div class="tag">React Three Fiber · Particles</div><h3>Particle Rose Bouquet</h3><p>Dozens of particle roses grow from tiny buds into a dramatic blooming bouquet.</p><div class="open">Open experiment <span>↗</span></div></a>
+<a class="card" href="code-sakura/code-sakura.html"><div class="visual v2"></div><div class="tag">Three.js · Generative nature</div><h3>Code Sakura</h3><p>A cherry-blossom tree grows from a glowing code skeleton into a scene of falling petals.</p><div class="open">Open experiment <span>↗</span></div></a>
+<a class="card" href="her-garden/"><div class="visual v6"></div><div class="tag">Interactive · Generative art</div><h3>Her Garden</h3><p>An experimental digital garden. Open the project to explore its original experience.</p><div class="open">Open project <span>↗</span></div></a>
+<a class="card" href="one-tree-four-seasons/"><div class="visual v4"></div><div class="tag">Generative · Seasonal scene</div><h3>One Tree, Four Seasons</h3><p>A single tree reimagined through changing seasonal atmospheres and visual states.</p><div class="open">Open project <span>↗</span></div></a>
+</div></section>
+<footer><span>© 2026 Creative Code Reels · Curated by Fahad</span><span>Built for the curious. Source code on <a href="https://github.com/fahadsami69/creative-code-reels">GitHub ↗</a></span></footer>
+</div>
+</body></html>
